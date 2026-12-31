@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GYMX360: Complete Gym Management Solution</title>
+    <meta name="description" content="GYMX360 brings fingerprint check-in, memberships, payments and reports together for gym owners, trainers and members." />
+    <meta name="theme-color" content="#eef2fa" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preload" href="/src/assets/fonts/archivo-display-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Set the theme before first paint, so dark mode never flashes white.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('gx.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {}
+      // The home page opens on navy, so its loading screen does too.
+      if (location.pathname === '/') document.documentElement.classList.add('boot-navy');
+    </script>
+    <style>
+      /* Shown until the app starts, which replaces everything inside #root. */
+      .boot { position: fixed; inset: 0; display: grid; place-content: center; background: #eef2fa; }
+      .boot-navy .boot, [data-theme='dark'] .boot { background: #050b26; }
+      .boot img { width: 72px; height: 72px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot"><img src="/favicon.svg" alt="Loading GYMX360" /></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

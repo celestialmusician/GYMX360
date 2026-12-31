@@ -1,0 +1,146 @@
+/* Design tokens. Every colour in the app comes from here.
+   Source: the GYMX360 logo (navy > royal blue, lime > green). */
+
+:root {
+  /* Brand ramp */
+  --navy-950: #050b2a;
+  --navy-900: #081238;
+  --navy-800: #0d1a4b;
+  --navy-700: #142563;
+  --royal: #0b57d9;
+  --royal-deep: #0341ab;
+  --royal-bright: #4c8dff;
+  --lime: #a5d42f;
+  --lime-deep: #7ab51d;
+  --green: #0a9560;
+  --steel: #c9d2ea;
+  --brand-sweep: linear-gradient(100deg, var(--lime), var(--green) 48%, var(--royal));
+
+  /* Type */
+  --font-text: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo Display', 'Archivo', 'Arial Black', system-ui, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8438rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --fs-3xl: clamp(1.875rem, 1.2rem + 3vw, 3.75rem);
+  --fs-hero: clamp(2.35rem, 0.9rem + 6.1vw, 6.5rem);
+
+  /* Space, 4px base */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+
+  /* Shape. The slant is the angle of the logo lettering. */
+  --slant: -12deg;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-slow: 700ms;
+
+  --sidebar-w: 252px;
+  --topbar-h: 64px;
+  --nav-h: 72px;
+}
+
+/* Light theme */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef2fa;
+  --surface: #ffffff;
+  --surface-2: #f5f7fc;
+  --surface-3: #e6ebf7;
+  --line: #dbe2f1;
+  --line-strong: #8a97bd;
+  --ink: #0a1338;
+  --ink-2: #47527a;
+  --ink-3: #626d92;
+  --accent: #0b57d9;
+  --accent-ink: #0a4fc6;
+  --accent-soft: #e3ecfd;
+  --action: #0b57d9;
+  --action-hover: #0341ab;
+  --on-action: #ffffff;
+  --focus: #0b57d9;
+
+  --c1: #0b57d9;
+  --c2: #5c9e12;
+  --c-track: #dde7fa;
+  --grid: #e4e9f5;
+
+  --good: #17713d;
+  --good-soft: #def4e4;
+  --warn: #8a5300;
+  --warn-soft: #fdf0d2;
+  --bad: #b4232c;
+  --bad-soft: #fde6e6;
+  --bad-solid: #c42b35;
+  /* Depth: every raised thing has a lit top, a solid edge underneath and one soft shadow */
+  --edge: #c6d1ea;
+  --action-edge: #06327f;
+  --lime-edge: #6c9710;
+  --bad-edge: #7f1820;
+  --shine: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 14px 16px -12px rgb(255 255 255 / 0.3);
+  --shadow-1: 0 4px 0 var(--edge), 0 22px 30px -20px rgb(10 19 56 / 0.38);
+  --shadow-key: 0 3px 0 var(--edge), 0 10px 14px -10px rgb(10 19 56 / 0.3);
+  --dent: inset 0 2px 4px rgb(10 19 56 / 0.09);
+  --shadow-2: 0 18px 48px -12px rgb(10 19 56 / 0.28);
+}
+
+/* Dark theme */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #060c2a;
+  --surface: #0d1536;
+  --surface-2: #121c45;
+  --surface-3: #1a2657;
+  --line: #1d2a5e;
+  --line-strong: #6272ab;
+  --ink: #f1f4fd;
+  --ink-2: #b6c0e2;
+  --ink-3: #909dc8;
+  --accent: #4c8dff;
+  --accent-ink: #8db6ff;
+  --accent-soft: #16275f;
+  --action: #a5d42f;
+  --action-hover: #b9e44b;
+  --on-action: #0a1338;
+  --focus: #a5d42f;
+
+  --c1: #4c8dff;
+  --c2: #7db022;
+  --c-track: #1a2a63;
+  --grid: #1a2554;
+
+  --good: #7fdc9b;
+  --good-soft: #10362e;
+  --warn: #f6c560;
+  --warn-soft: #3a2f1c;
+  --bad: #ff9a9a;
+  --bad-soft: #41192f;
+  --bad-solid: #d63d48;
+  --edge: #03071d;
+  --action-edge: #6c9710;
+  --bad-edge: #7f1820;
+  --shadow-1: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 4px 0 var(--edge), 0 24px 34px -18px rgb(0 0 0 / 0.8);
+  --shadow-key: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 3px 0 var(--edge), 0 10px 14px -10px rgb(0 0 0 / 0.7);
+  --dent: inset 0 2px 5px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 18px 48px -12px rgb(0 0 0 / 0.6);
+}

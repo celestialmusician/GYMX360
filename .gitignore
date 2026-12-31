@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+dist-ssr/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+coverage/
+
+# Settings and secrets of this computer
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Claude and other AI tools
+.claude/
+.claude.json
+CLAUDE.local.md
+.mcp.json
+.cursor/
+.aider*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.sublime-*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Windows and macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python and Blender leftovers of tools/gym-film
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+
+# Temporary files
+tmp/
+*.tmp
+*.bak

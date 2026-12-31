@@ -1,0 +1,13 @@
+.logo { overflow: visible; }
+.logo-ink { fill: #04174f; }
+.logo-num { fill: #0b4fc4; }
+.logo-x { fill: #6cb32d; }
+[data-theme='dark'] .tone-auto .logo-ink,
+.tone-light .logo-ink { fill: #fff; }
+[data-theme='dark'] .tone-auto .logo-num,
+.tone-light .logo-num { fill: #6ba1ff; }
+[data-theme='dark'] .tone-auto .logo-x,
+.tone-light .logo-x { fill: var(--lime); }
+
+.plate { width: 100%; height: auto; }
+.plate-text { font-family: var(--font-display); font-weight: 900; letter-spacing: 0.02em; }
