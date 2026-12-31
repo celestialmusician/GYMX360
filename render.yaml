@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Hosts the prototype on Render as a free static site. It runs on the demo data in src/services/mock.
+services:
+  - type: web
+    name: gymx360
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      # react-router needs Node 22.22 or newer.
+      - key: NODE_VERSION
+        value: 24.16.0
+    routes:
+      # Lets links such as /login and /admin/members open directly. Files that exist are still served as they are.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      # Vite puts a hash in these file names, so browsers can keep them.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
